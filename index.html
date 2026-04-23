@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoboStore</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+  <div id="root"></div>
+  <script>
+    window.onerror = function (msg, url, lineNo, columnNo, error) {
+      document.body.innerHTML += '<div style="color: red; padding: 20px; z-index: 9999; position: absolute; top: 0; left: 0; background: white; width: 100%; border: 2px solid red;"><strong>Global Error:</strong><br/>' + msg + '<br/><pre>' + (error && error.stack ? error.stack : '') + '</pre></div>';
+      return false;
+    };
+    const originalConsoleError = console.error;
+    console.error = function (...args) {
+      document.body.innerHTML += '<div style="color: red; padding: 20px; z-index: 9999; position: relative; background: #ffeeee; margin: 10px; border: 2px solid red;"><strong>Console Error:</strong><br/><pre>' + args.map(a => (a && a.stack) ? a.stack : (typeof a === 'object' ? JSON.stringify(a) : a)).join(' ') + '</pre></div>';
+      originalConsoleError.apply(console, args);
+    };
+  </script>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
+</html>
